@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow - Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>🎯 FocusFlow</h2>
+    <p class="side-title">STUDENT WORKSPACE</p>
+
+    <a href="#dashboard">▦ Dashboard</a>
+    <a href="#tasks">✓ My Tasks</a>
+    <a href="#focus">⏱ Focus Timer</a>
+    <a href="#planner">📅 Study Planner</a>
+    <a href="#progress">📊 Progress</a>
+
+    <div class="side-bottom">
+        <h3>Stay Focused!</h3>
+        <p>Small steps every day lead to big success.</p>
+    </div>
+</div>
+
+<main>
+    <header id="dashboard">
+        <div>
+            <p class="date" id="today"></p>
+            <h1>Welcome, Student! 👋</h1>
+            <p>Plan your day. Achieve your goals.</p>
+        </div>
+        <button onclick="addTask()">+ Add Task</button>
+    </header>
+
+    <section class="stats">
+        <div class="card">
+            <p>Total Tasks</p>
+            <h2 id="total">0</h2>
+        </div>
+        <div class="card">
+            <p>Completed</p>
+            <h2 id="completed">0</h2>
+        </div>
+        <div class="card">
+            <p>Pending</p>
+            <h2 id="pending">0</h2>
+        </div>
+        <div class="card">
+            <p>Study Minutes Today</p>
+            <h2 id="studyMinutes">0</h2>
+        </div>
+    </section>
+
+    <section class="content">
+        <div class="panel" id="tasks">
+            <h2>My Tasks</h2>
+
+            <div class="task-input">
+                <input id="taskInput" placeholder="Enter your task...">
+                <button onclick="addTask()">Add</button>
+            </div>
+
+            <div id="taskList"></div>
+        </div>
+
+        <div class="panel focus-panel" id="focus">
+            <h2>Focus Timer</h2>
+            <p>Concentrate on your studies</p>
+
+            <div class="timer" id="timer">25:00</div>
+
+            <div class="timer-options">
+                <button onclick="setTimer(25)">25 Min</button>
+                <button onclick="setTimer(45)">45 Min</button>
+                <button onclick="setTimer(60)">60 Min</button>
+            </div>
+
+            <div class="timer-buttons">
+                <button onclick="startTimer()">Start</button>
+                <button onclick="pauseTimer()">Pause</button>
+                <button onclick="resetTimer()">Reset</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="content lower">
+        <div class="panel" id="planner">
+            <h2>Study Planner</h2>
+
+            <input id="subject" placeholder="Enter subject">
+            <input id="studyTime" type="time">
+            <button onclick="addPlan()">Add Schedule</button>
+
+            <div id="planList"></div>
+        </div>
+
+        <div class="panel" id="progress">
+            <h2>Productivity Progress</h2>
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+            <h3 id="progressText">0% Completed</h3>
+            <p>Complete your tasks to improve your progress.</p>
+        </div>
+    </section>
+
+    <footer>
+        FocusFlow | Student Productivity Dashboard
+    </footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
